@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import DevImage from "./DevImg";
 import Image from "next/image";
 import Link from 'next/link';
@@ -40,16 +43,25 @@ const qualificationData = [
                 university: 'University of Virginia',
                 qualifictaion: 'Master of Computer Science (M.C.S.)',
                 years: 'August 2025 - May 2026',
+                image: '/about/uva.jpg',
+                imageAlt: 'University of Virginia logo',
+                initials: 'UVA',
             },
             {
                 university: 'University of Virginia',
                 qualifictaion: 'Bachelor of Science (B.S.) Computer Science',
                 years: 'August 2021 - May 2025',
+                image: '/about/uva.jpg',
+                imageAlt: 'University of Virginia logo',
+                initials: 'UVA',
             },
             {
                 university: 'West Springfield High School',
                 qualifictaion: 'Advanced Studies Diploma',
                 years: 'August 2017 - June 2021',
+                image: '/about/westspringfield.jpg',
+                imageAlt: 'West Springfield High School logo',
+                initials: 'WS',
             },
         ]
     },
@@ -58,33 +70,51 @@ const qualificationData = [
         data: [
             {
                 company: 'Nodal Exchange',
-                role: 'Incoming Software Engineer',
+                role: 'Software Engineer',
                 years: 'May 2026 - Present',
+                image: '/about/nodalexchange.jpg',
+                imageAlt: 'Nodal Exchange logo',
+                initials: 'NE',
             },
             {
                 company: 'The MITRE Corporation',
                 role: 'Software Engineer Grad Intern',
                 years: 'May 2025 - May 2026',
+                image: '/about/mitre.jpg',
+                imageAlt: 'MITRE logo',
+                initials: 'M',
             },
             {
                 company: 'ST Engineering iDirect',
                 role: 'Software Engineering Intern',
                 years: 'May 2024 - August 2024',
+                image: '/about/stengineeringidirect.jpg',
+                imageAlt: 'ST Engineering iDirect logo',
+                initials: 'ST',
             },
             {
                 company: 'UVA Engineering',
                 role: 'Computer Systems/Organization 1 Teaching Assistant',
                 years: 'January 2023 - May 2024',
+                image: '/about/uvaengineering.jpg',
+                imageAlt: 'University of Virginia Engineering logo',
+                initials: 'UVA',
             },
             {
                 company: 'Vali Cyber',
                 role: 'Engineer Intern',
                 years: 'June 2023 - July 2023',
+                image: '/about/valicyber.jpg',
+                imageAlt: 'Vali Cyber logo',
+                initials: 'VC',
             },
             {
                 company: 'TRTCLE',
                 role: 'Website Coordinator Intern',
                 years: 'August 2022 - December 2022',
+                image: '/about/trtcle.png',
+                imageAlt: 'TRTCLE logo',
+                initials: 'TR',
             },
         ]
     }
@@ -171,6 +201,46 @@ const About = () => {
     const getData = (arr, title) => {
         return arr.find((item)=> item.title === title);
     };
+
+    const timelineSections = [
+        {
+            title: getData(qualificationData, 'experience').title,
+            icon: <Briefcase size={22} />,
+            items: getData(qualificationData, 'experience').data.map((item) => ({
+                heading: item.role,
+                subheading: item.company,
+                years: item.years,
+                image: item.image,
+                imageAlt: item.imageAlt,
+                initials: item.initials,
+            })),
+        },
+        {
+            title: getData(qualificationData, 'education').title,
+            icon: <GraduationCap size={22} />,
+            items: getData(qualificationData, 'education').data.map((item) => ({
+                heading: item.qualifictaion,
+                subheading: item.university,
+                years: item.years,
+                image: item.image,
+                imageAlt: item.imageAlt,
+                initials: item.initials,
+            })),
+        },
+    ];
+
+    const timelineItems = timelineSections.flatMap((section) =>
+        section.items.map((item, index) => ({
+            ...item,
+            type: section.title,
+            icon: section.icon,
+            key: `${section.title}-${index}`,
+            isFirstInSection: index === 0,
+        }))
+    );
+    const [activeTimelineKey, setActiveTimelineKey] = useState(timelineItems[0].key);
+    const activeTimelineItem = timelineItems.find((item) => item.key === activeTimelineKey) || timelineItems[0];
+
     return (
         <section id='about' className=' py-10'>
             <div className="container mx-auto">
@@ -205,59 +275,82 @@ const About = () => {
                                     </div>
                                 </TabsContent>
                                 <TabsContent value='qualifications'>
-                                    <div className="grid md:grid-cols-2 gap-y-8">
-                                        <div className="mx-auto flex flex-col gap-y-6">
-                                            <div className='flex gap-x-4 items-center text-[22px] text-primary'>
-                                                <Briefcase />
-                                                <h4 className="capitalize font-medium">
-                                                    {getData(qualificationData, 'experience').title}
-                                                </h4>
-                                            </div>
-                                            <div className="flex flex-col gap-y-8">
-                                                {getData(qualificationData, 'experience').data.map((item, index)=> {
-                                                    const {company, role, years} = item;
-                                                    return (
-                                                        <div 
-                                                            className="flex gap-x-6 rounded-lg border border-border/70 bg-background/80 p-4 shadow-sm group" 
-                                                            key={index}>
-                                                            <div className="h-[84px] w-[1px] bg-border relative ml-2">
-                                                                <div className="w-[11px] h-[11px] rounded-full bg-primary absolute -left-[5px] group-hover:translate-y-[84px] transition-all duration-500"></div>
+                                    <div className="grid gap-1 md:grid-cols-[280px_1fr]">
+                                        <div className="timeline-scroll max-h-[540px] overflow-y-auto pr-3">
+                                            <div className="space-y-7">
+                                                {timelineSections.map((section) => (
+                                                    <div key={section.title}>
+                                                        <div className="mb-4 flex items-center gap-x-3 border-border/70 pb-3">
+                                                            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary shadow-sm">
+                                                                {section.icon}
                                                             </div>
-                                                            <div>
-                                                                <div className="font-semibold text-xl leading-none mb-2">{role}</div>
-                                                                <div className="text-lg leading-none text-muted-foreground mb-4">{company}</div>
-                                                                <div className="text-base font-medium">{years}</div>
-                                                            </div>
+                                                            <h4 className="text-[20px] font-semibold capitalize text-primary">
+                                                                {section.title}
+                                                            </h4>
                                                         </div>
-                                                    )
-                                                })}
+                                                        <div className="relative space-y-4">
+                                                            {section.items.map((item, index) => {
+                                                                const itemKey = `${section.title}-${index}`;
+                                                                const isActive = activeTimelineKey === itemKey;
+
+                                                                return (
+                                                        <button
+                                                            key={itemKey}
+                                                            type="button"
+                                                            onClick={() => setActiveTimelineKey(itemKey)}
+                                                            onMouseEnter={() => setActiveTimelineKey(itemKey)}
+                                                            className={`relative z-10 flex w-full items-center gap-x-3 rounded-lg text-left shadow-sm outline-none transition-all duration-300 hover:border-primary/40 hover:shadow-md focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30 ${isActive ? 'border-primary/45 bg-primary/10' : 'border-border/70 bg-background/85'}`}>
+                                                            <span className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-primary/25 bg-background shadow-sm">
+                                                                <span className="absolute flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                                                                    {item.initials}
+                                                                </span>
+                                                                <img
+                                                                    src={item.image}
+                                                                    alt={item.imageAlt}
+                                                                    className="relative z-[1] max-h-full max-w-full rounded-full object-contain"
+                                                                    loading="lazy"
+                                                                />
+                                                            </span>
+                                                            <span className="min-w-0">
+                                                                <span className="block truncate text-sm font-semibold leading-snug">
+                                                                    {item.subheading}
+                                                                </span>
+                                                                <span className="mt-1 block truncate text-xs font-medium text-muted-foreground">
+                                                                    {item.years}
+                                                                </span>
+                                                            </span>
+                                                        </button>
+                                                                )
+                                                            })}
+                                                        </div>
+                                                    </div>
+                                                ))}
                                             </div>
                                         </div>
-                                        <div className="mx-auto flex flex-col gap-y-6">
-                                            <div className='flex gap-x-4 items-center text-[22px] text-primary'>
-                                                <GraduationCap />
-                                                <h4 className="capitalize font-medium">
-                                                    {getData(qualificationData, 'education').title}
-                                                </h4>
+                                        <div className="rounded-lg border border-primary/20 bg-background/95 p-5 shadow-sm">
+                                            <div className="relative mb-5 flex h-36 items-center justify-center overflow-hidden rounded-md border border-border/70 bg-secondary/60 p-5">
+                                                <div className="absolute flex h-20 w-20 items-center justify-center rounded-full border border-primary/20 bg-primary/10 text-lg font-bold text-primary">
+                                                    {activeTimelineItem.initials}
+                                                </div>
+                                                <img
+                                                    src={activeTimelineItem.image}
+                                                    alt={activeTimelineItem.imageAlt}
+                                                    className="relative z-[1] max-h-full max-w-full object-contain"
+                                                    loading="lazy"
+                                                />
                                             </div>
-                                            <div className="flex flex-col gap-y-8">
-                                                {getData(qualificationData, 'education').data.map((item, index)=> {
-                                                    const {university, qualifictaion, years} = item;
-                                                    return (
-                                                        <div 
-                                                            className="flex gap-x-6 rounded-lg border border-border/70 bg-background/80 p-4 shadow-sm group" 
-                                                            key={index}>
-                                                            <div className="h-[84px] w-[1px] bg-border relative ml-2">
-                                                                <div className="w-[11px] h-[11px] rounded-full bg-primary absolute -left-[5px] group-hover:translate-y-[84px] transition-all duration-500"></div>
-                                                            </div>
-                                                            <div>
-                                                                <div className="font-semibold text-xl leading-none mb-2">{qualifictaion}</div>
-                                                                <div className="text-lg leading-none text-muted-foreground mb-4">{university}</div>
-                                                                <div className="text-base font-medium">{years}</div>
-                                                            </div>
-                                                        </div>
-                                                    )
-                                                })}
+                                            <div className="mb-3 flex items-center gap-x-2 text-sm font-semibold capitalize text-primary">
+                                                {activeTimelineItem.icon}
+                                                {activeTimelineItem.type}
+                                            </div>
+                                            <h4 className="text-2xl font-semibold leading-tight">
+                                                {activeTimelineItem.heading}
+                                            </h4>
+                                            <div className="mt-3 text-lg leading-snug text-muted-foreground">
+                                                {activeTimelineItem.subheading}
+                                            </div>
+                                            <div className="mt-5 w-fit rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
+                                                {activeTimelineItem.years}
                                             </div>
                                         </div>
                                     </div>
