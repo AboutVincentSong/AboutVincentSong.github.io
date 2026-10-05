@@ -117,8 +117,7 @@ const Projects = () => {
     <section className={`min-h-screen py-12 ${theme === 'dark' ? '' : 'bg-gray-50'}`}>
       <div className="container mx-auto px-4">
         <h2 className="text-4xl font-bold text-center mb-12 flex items-center justify-center gap-2 text-gray-900 dark:text-gray-100">
-          <ChevronRightCircle size={28} /> My Projects
-        </h2>
+          <ChevronRightCircle size={28} />Projects</h2>
 
         <Tabs defaultValue={category}>
           <TabsList className="flex justify-center flex-wrap gap-4 mb-12">

@@ -59,7 +59,7 @@ const Reviews = () => {
     <section className="py-16 xl:pb-28">
         <div className="container mx-auto">
             <div className="mx-auto mb-12 max-w-[760px] text-center">
-                <h2 className="section-title mb-4 text-center mx-auto"><ChevronRightCircle />Relevant Coursework</h2>
+                <h2 className="section-title mb-4 text-center mx-auto"><ChevronRightCircle />Coursework</h2>
                 <p className="subtitle">Graduate and upper-level coursework aligned with systems, scale, data, and AI domains.</p>
             </div>
             <Swiper 

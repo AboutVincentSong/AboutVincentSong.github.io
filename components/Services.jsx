@@ -24,7 +24,7 @@ const Services = () => {
     <section className='py-16'>
         <div className='container mx-auto'>
             <div className='mx-auto mb-12 max-w-[760px] text-center'>
-              <h2 className='section-title mb-4 text-center mx-auto'><ChevronRightCircle /> Awards, Leadership, and Involvement</h2>
+              <h2 className='section-title mb-4 text-center mx-auto'><ChevronRightCircle />Involvement</h2>
             </div>
             <div className='grid xl:grid-cols-3 justify-center gap-6'>
                 {servicesData.map((item, index) => {

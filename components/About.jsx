@@ -246,8 +246,7 @@ const About = () => {
             <div className="container mx-auto">
                 <div className="mx-auto mb-10 max-w-[760px] text-center">
                     <h2 className="section-title mb-4 text-center mx-auto">
-                    <ChevronRightCircle /> About Me
-                    </h2>
+                    <ChevronRightCircle />Overview</h2>
                 </div>
                 <div className="flex flex-col">
                     <div className="flex-1">
