@@ -20,28 +20,27 @@ export const ProjectCardWithTech = ({ project, variant = 'default' }) => {
                 alt={project.name}
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             </div>
           </div>
-          <div className="flex gap-x-3 absolute bottom-5 right-5">
+          <div className={`absolute flex gap-x-3 ${isGallery ? 'bottom-4 right-4' : 'bottom-5 right-5'}`}>
             {project.link && (
               <Link 
                 href={project.link} 
-                className="bg-primary text-primary-foreground w-11 h-11 rounded-full flex justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity duration-200" 
+                className={`bg-primary text-primary-foreground ${isGallery ? 'h-9 w-9' : 'h-10 w-10'} rounded-full flex justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity duration-200`}
                 target="_blank"
                 aria-label={`${project.name} live site`}
               >
-                <Link2Icon size={20} />
+                <Link2Icon size={isGallery ? 16 : 18} />
               </Link>
             )}
             {project.github && (
               <Link 
                 href={project.github} 
-                className="bg-foreground text-background w-11 h-11 rounded-full flex justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity duration-200" 
+                className={`bg-foreground text-background ${isGallery ? 'h-9 w-9' : 'h-10 w-10'} rounded-full flex justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity duration-200`}
                 target="_blank"
                 aria-label={`${project.name} GitHub repository`}
               >
-                <Github size={20} />
+                <Github size={isGallery ? 16 : 18} />
               </Link>
             )}
           </div>
