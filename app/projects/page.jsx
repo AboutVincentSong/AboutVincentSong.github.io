@@ -115,7 +115,7 @@ const Projects = () => {
 
   return (
     <section className={`min-h-screen py-12 ${theme === 'dark' ? '' : 'bg-gray-50'}`}>
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto max-w-6xl px-4">
         <h2 className="text-4xl font-bold text-center mb-12 flex items-center justify-center gap-2 text-gray-900 dark:text-gray-100">
           <ChevronRightCircle size={28} />Projects</h2>
 
@@ -133,13 +133,13 @@ const Projects = () => {
             ))}
           </TabsList>
 
-          <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+          <div className="grid auto-rows-fr grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {filteredProjects.map((project, index) => (
               <TabsContent key={index} value={category}>
                 <Dialog>
                   <DialogTrigger asChild>
                     <div className="cursor-pointer hover:scale-105 transition-transform">
-                      <ProjectCard project={project} />
+                      <ProjectCard project={project} variant="gallery" />
                     </div>
                   </DialogTrigger>
                   <DialogContent className="max-w-6xl p-6 rounded-xl shadow-2xl bg-white dark:bg-gray-900">
