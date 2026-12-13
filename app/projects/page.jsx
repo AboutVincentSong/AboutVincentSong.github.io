@@ -2,7 +2,6 @@
 import React, { useState } from 'react';
 import { Tabs, TabsList, TabsContent, TabsTrigger } from '@/components/ui/tabs';
 import ProjectCard from '@/components/ProjectCard';
-import { useTheme } from 'next-themes';
 import { ChevronRightCircle } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 
@@ -88,7 +87,7 @@ const projectData = [
   {
     image: '/work/uvagdg.png',
     category: 'Front-End',
-    name: 'UVA GDG Official Website',
+    name: 'UVA GDG Portal',
     description:
       'Next.js & React website hosted on Firebase, giving 250+ members access to resources and events information.',
     link: '',
@@ -105,7 +104,6 @@ const projectData = [
 const uniqueCategories = ['All Projects', 'Front-End', 'Back-End', 'Full-Stack'];
 
 const Projects = () => {
-  const { theme } = useTheme();
   const [categories] = useState(uniqueCategories);
   const [category, setCategory] = useState('All Projects');
 
@@ -114,7 +112,7 @@ const Projects = () => {
   );
 
   return (
-    <section className={`min-h-screen py-12 ${theme === 'dark' ? '' : 'bg-gray-50'}`}>
+    <section className="min-h-screen bg-gray-50 py-12 dark:bg-transparent">
       <div className="container mx-auto max-w-6xl px-4">
         <h2 className="text-4xl font-bold text-center mb-12 flex items-center justify-center gap-2 text-gray-900 dark:text-gray-100">
           <ChevronRightCircle size={28} />Projects</h2>
@@ -142,16 +140,16 @@ const Projects = () => {
                       <ProjectCard project={project} variant="gallery" />
                     </div>
                   </DialogTrigger>
-                  <DialogContent className="max-w-6xl p-6 rounded-xl shadow-2xl bg-white dark:bg-gray-900">
+                  <DialogContent className="w-[90vw] max-w-6xl max-h-[90vh] rounded-xl bg-white p-4 shadow-2xl dark:bg-gray-900">
                     <DialogTitle className="sr-only">{project.name} preview</DialogTitle>
                     <DialogDescription className="sr-only">
                       Enlarged preview image for {project.name}.
                     </DialogDescription>
-                    <div className="w-full h-[85vh] flex items-center justify-center overflow-auto">
+                    <div className="flex h-[80vh] w-full items-center justify-center overflow-hidden">
                       <img
                         src={project.image}
                         alt={project.name}
-                        className="object-contain rounded-xl transform scale-80 origin-top transition-all duration-300"
+                        className="max-h-[80vh] max-w-full rounded-xl object-contain"
                       />
                     </div>
                   </DialogContent>

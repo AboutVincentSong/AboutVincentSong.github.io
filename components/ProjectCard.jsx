@@ -12,9 +12,9 @@ export const ProjectCardWithTech = ({ project, variant = 'default' }) => {
       <CardHeader className="p-0">
         <div className={`relative bg-secondary/70 ${isGallery ? 'aspect-[5/3] p-2' : 'h-[260px] sm:h-[280px] md:h-[320px] p-3'}`}>
           <div className={`relative h-full w-full rounded-md bg-background/80 shadow-sm ${isGallery ? 'p-1' : 'p-2'}`}>
-            <div className="relative h-full w-full overflow-hidden rounded-sm">
+            <div className="relative h-full w-full overflow-hidden">
               <Image
-                className="object-contain transition-[transform,filter] duration-500 dark:brightness-[0.94] group-hover:scale-[1.02]"
+                className="rounded-lg object-contain transition-[transform,filter] duration-500 dark:brightness-[0.94] group-hover:scale-[1.02]"
                 src={project.image}
                 fill
                 alt={project.name}
@@ -48,8 +48,10 @@ export const ProjectCardWithTech = ({ project, variant = 'default' }) => {
       </CardHeader>
 
       <div className={`h-auto px-6 py-5 ${isGallery ? 'flex-1' : ''}`}>
-        <Badge className="uppercase text-xs font-semibold tracking-wide mb-2 absolute top-3 left-4">{project.category}</Badge>
-        <h4 className="text-xl font-semibold mb-2">{project.name}</h4>
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          <h4 className="text-xl font-semibold">{project.name}</h4>
+          <Badge className="text-xs font-semibold uppercase tracking-wide">{project.category}</Badge>
+        </div>
         <p className="text-muted-foreground text-sm leading-relaxed mb-4">{project.description}</p>
 
         {project.techStack && (

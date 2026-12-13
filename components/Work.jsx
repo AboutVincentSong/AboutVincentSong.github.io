@@ -99,12 +99,14 @@ const Work = () => {
 
       {selectedImage && (
         <Dialog open={true} onOpenChange={() => setSelectedImage(null)}>
-          <DialogContent className="bg-transparent shadow-none max-w-[90vw] max-h-[90vh] p-0 flex justify-center items-center">
+          <DialogContent className="w-[90vw] max-h-[90vh] max-w-6xl rounded-xl bg-white p-4 shadow-2xl dark:bg-gray-900">
             <DialogTitle className="sr-only">Project preview</DialogTitle>
             <DialogDescription className="sr-only">
               Enlarged preview image for the selected project.
             </DialogDescription>
-            <img src={selectedImage} alt="Enlarged project" className="rounded-lg max-h-full max-w-full object-contain" />
+            <div className="flex h-[80vh] w-full items-center justify-center overflow-hidden">
+              <img src={selectedImage} alt="Enlarged project" className="max-h-[80vh] max-w-full rounded-xl object-contain" />
+            </div>
           </DialogContent>
         </Dialog>
       )}
